@@ -50,6 +50,8 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    /* 旋转光环的少量溢出限制在左栏内，避免出现横向滚动 */
+    overflow: hidden;
 }
 
 .right {
@@ -59,35 +61,37 @@
 
 /* 旋转方块 + 发光效果 */
 .joinpart .left .square{
+    position: relative;
     width: clamp(180px, 22vw, 250px);
     height: clamp(180px, 22vw, 250px);
     border: 5px solid rgb(183, 207, 226);
     margin: 0;
     border-radius: 30%;
+    box-sizing: border-box;
     animation: a1 3s infinite linear;
     box-shadow: 0 0 20px rgba(183, 207, 226, 0.4),
                 inset 0 0 20px rgba(183, 207, 226, 0.1);
     transition: box-shadow 0.5s ease;
 }
-.left .square::before{
+/* 两个旋转光环以内边距定位在方块上，避免旋转时撑出横向滚动条 */
+.left .square::before,
+.left .square::after{
     content: "";
-    width: clamp(180px, 22vw, 250px);
-    height: clamp(180px, 22vw, 250px);
-    transform: rotate(30deg);
-    border: 5px solid rgb(183, 207, 226);
-    border-radius: 40%;
     position: absolute;
+    inset: 0;
+    border: 5px solid rgb(183, 207, 226);
+    box-sizing: border-box;
+}
+
+.left .square::before{
+    transform: rotate(30deg);
+    border-radius: 40%;
     animation: a2 25s infinite linear;
 }
 
 .left .square::after{
-    content: "";
-    width: clamp(180px, 22vw, 250px);
-    height: clamp(180px, 22vw, 250px);
     transform: rotate(60deg);
-    border: 5px solid rgb(183, 207, 226);
     border-radius: 30%;
-    position: absolute;
     animation: a2 60s infinite linear;
 }
 

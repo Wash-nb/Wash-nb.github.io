@@ -16,6 +16,7 @@
     max-width: 1400px;
     padding: 20px;
     width: 100%;
+    box-sizing: border-box;
     margin: 0 auto;
 }
 
@@ -62,6 +63,7 @@
     max-width: 1400px;
     padding: 20px;
     width: 100%;
+    box-sizing: border-box;
     margin: 40px auto 0 auto; /* 上方留出间距 */
 }
 

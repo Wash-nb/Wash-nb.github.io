@@ -98,7 +98,8 @@ nav .none{
 /* 平板设备 */
 @media (max-width: 768px) {
     nav{
-        --link-w: clamp(50px, 14vw, 80px);
+        /* 5 个链接平分整行，避免与左侧标题重叠 */
+        --link-w: 20vw;
         height: 60px;
         font-size: 16px;
     }
@@ -107,19 +108,18 @@ nav .none{
     }
     nav .navanim{
         height: 60px;
+        width: 20vw;
     }
+    /* 小屏隐藏品牌标题，把整行留给导航 */
     nav .navtitle{
-        left: 15px;
-    }
-    nav .navtitle strong{
-        font-size: 24px;
+        display: none;
     }
 }
 
 /* 手机设备 */
 @media (max-width: 480px) {
     nav{
-        --link-w: clamp(45px, 16vw, 60px);
+        --link-w: 20vw;
         height: 50px;
         font-size: 12px;
     }
@@ -129,15 +129,10 @@ nav .none{
     }
     nav .navanim{
         height: 50px;
+        width: 20vw;
     }
     nav .navtitle{
-        left: 10px;
-    }
-    nav .navtitle strong{
-        font-size: 20px;
-    }
-    nav .navtitle{
-        font-size: 10px;
+        display: none;
     }
 }
 

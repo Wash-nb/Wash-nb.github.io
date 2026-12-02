@@ -207,6 +207,11 @@ main.main {
 
 /* 手机设备 */
 @media (max-width: 768px) {
+    .titleimg .title{
+        font-size: clamp(1.8rem, 6.5vw, 3rem);
+        padding: 90px 24px 40px;
+        text-align: center;
+    }
     .pt{
         height: 420px;
         width: 200px;
@@ -230,6 +235,10 @@ main.main {
 
 /* 超小屏幕 */
 @media (max-width: 480px) {
+    .titleimg .title{
+        font-size: clamp(1.5rem, 8vw, 2.2rem);
+        padding: 90px 18px 30px;
+    }
     .pt{
         height: 400px;
         width: 160px;

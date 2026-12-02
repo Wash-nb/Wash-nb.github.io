@@ -21,6 +21,17 @@ body{
     background: rgb(194, 213, 241);
 }
 
+/* 全屏视频背景：固定铺满整个视口，避免只覆盖 16:9 区域 */
+.bg-video{
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+    pointer-events: none;
+}
+
 .foot{
     margin-top: 0px;
     width: 100%;

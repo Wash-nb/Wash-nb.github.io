@@ -84,21 +84,39 @@ window.onload=function(){
                 </div>
             `;
             document.body.appendChild(lightbox);
-      
+            document.body.style.overflow = 'hidden';
+
+            // 下一帧显示，触发淡入过渡
+            requestAnimationFrame(function() {
+                lightbox.classList.add('show');
+            });
+
+            var closed = false;
+            function closeLightbox() {
+                if (closed) return;
+                closed = true;
+                lightbox.classList.remove('show');
+                document.removeEventListener('keydown', onKey);
+                document.body.style.overflow = '';
+                setTimeout(function() {
+                    if (lightbox.parentNode) {
+                        lightbox.parentNode.removeChild(lightbox);
+                    }
+                }, 300);
+            }
+
             // 点击关闭（包括点击背景和关闭按钮）
             lightbox.onclick = function(e) {
                 if (e.target === lightbox || e.target.classList.contains('lightbox-close')) {
-                    document.body.removeChild(lightbox);
+                    closeLightbox();
                 }
-            }
-            
+            };
+
             // 按ESC键关闭
-            document.addEventListener('keydown', function closeOnEsc(e) {
-                if (e.key === 'Escape') {
-                    document.body.removeChild(lightbox);
-                    document.removeEventListener('keydown', closeOnEsc);
-                }
-            });
+            function onKey(e) {
+                if (e.key === 'Escape') closeLightbox();
+            }
+            document.addEventListener('keydown', onKey);
         }
     }
     

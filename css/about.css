@@ -46,6 +46,7 @@
     width: 90%;
     max-width: 800px;
     height: auto;
+    box-sizing: border-box;
     box-shadow: 0 0 15px rgb(83, 103, 110);
     background: rgba(34, 40, 49, 0.3);
     border-radius: 15px;
@@ -86,6 +87,7 @@
     flex: 1;
     margin: 5px 20px;
     padding: 13px;
+    box-sizing: border-box;
     background-color: rgba(34, 40, 49, 0.7);
     border-radius: 10px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
