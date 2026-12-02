@@ -2,6 +2,9 @@
 body{
     margin: 0;
     padding: 0;
+    /* 视频加载前的深色兜底，保证白色文字始终可读 */
+    background-color: #060d14;
+    background-image: radial-gradient(circle at 50% 30%, #17293a 0%, #060d14 70%);
     background-attachment: fixed; 
     background-repeat: no-repeat;
     background-size: cover;
