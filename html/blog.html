@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的博客</title>
+    <link rel="stylesheet" href="../css/nav.css">
+    <link rel="stylesheet" href="../css/body.css">
+    <link rel="stylesheet" href="../css/blog.css">
+    <!-- 新增的视频背景css -->
+     <style>
+        .bg-video{
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            min-width: 0%;
+            min-height: 0%;
+            width: 100%;
+            object-fit: cover;
+            position: fixed;
+            z-index: -1;
+        }
+     </style>
+</head>
+<body>
+    <!-- 设置视频背景 -->
+     <video class="bg-video" autoplay loop muted>
+        <source src="../dynamic/wallpaperNew.mp4">
+     </video>
+    <nav>
+        <div class="navtitle"><strong>WSH</strong>|MY PROFILE</div>
+        <a href="home.html">HOME</a>
+        <a href="about.html">ABOUT</a>
+        <a href="blog.html">BLOG</a>
+        <a href="honors.html">HONORS</a>
+        <a href="join.html">JOIN</a>
+        <div class="navanim blog"></div>
+        <div class="none"></div>
+    </nav>
+    <div class="mid">
+        <div class="notice">
+            <span class="notice-icon">🔔</span>
+            <span class="notice-text">更多技术博客在 <a href="https://blog.csdn.net/2403_86850076" target="_blank">https://blog.csdn.net/2403_86850076</a></span>
+        </div>
+        <div class="content">
+            <a href="../MyNote/Java/数据结构/二维数组的遍历方式以及缓存.html">
+                <div class="con c1">
+                    <div class="imghid">
+                        <div class="img"></div>
+                    </div>
+                    <div class="txt">
+                        <h2>二维数组的遍历方式以及缓存</h2>
+                        <p>&emsp;&emsp;语雀二维数组之后的补充部分，介绍了二维数组的遍历方式以及缓存的使用。</p>
+                    </div>
+                </div>
+            </a>
+            <a href="../MyNote/AI大模型本地部署（Windows版本）.html">
+                <div class="con c2">
+                    <div class="imghid">
+                        <div class="img"></div>
+                    </div>
+                    <div class="txt">
+                        <h2>大模型私有化部署</h2>
+                        <p>&emsp;&emsp;大模型私有化部署是指将大模型部署在本地服务器上，而不是使用云服务。这样做的好处是可以避免网络延迟，同时也可以保护用户的隐私。</p>
+                    </div>
+                </div>
+            </a>
+            <div class="con c3">
+                <div class="imghid">
+                    <div class="img"></div>
+                </div>
+                <div class="txt">
+                    <h2>🚧此处施工</h2>
+                    <p>&emsp;&emsp;此处施工中...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="blog-spacing"></div>
+    <footer class="foot">
+        <p>@2024-2026  |  BY:Wash</p>
+        <p>网页版权归Wash所有</p>
+        <p>Cease to struggle and you cease to live</p>
+    </footer>
+</body>
+</html>

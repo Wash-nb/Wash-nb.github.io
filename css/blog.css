@@ -1,0 +1,391 @@
+﻿@charset "utf-8";
+.mid{
+    height: auto;
+    width: 100%;
+}
+/* ========== 1. Body Flex 容器（博客页专用） ========== */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    /* ⚠️ 博客页不要加 scroll-snap-type，那是首页用的 */
+}
+
+/* ========== 2. 主内容区自动撑开 ========== */
+.mid {
+    flex: 1;           /* 关键：填满 nav 和 footer 之间的剩余空间 */
+    width: 100%;
+    /* height: auto 可以删除，flex:1 已隐含此行为 */
+}
+
+/* ========== 3. Footer 防压缩 ========== */
+.foot {
+    flex-shrink: 0;    /* 防止内容过多时 footer 被挤压变形 */
+}
+
+/* ========== 4. Nav 防压缩（如果 nav.css 中未定义） ========== */
+nav {
+    flex-shrink: 0;
+}
+/* 通知模块 */
+.notice{
+    margin: 100px 5% 0 5%;
+    padding: 15px 25px;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(12px);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    animation: noticeLoad 0.6s ease-out;
+}
+.notice-icon{
+    font-size: 22px;
+    flex-shrink: 0;
+}
+.notice-text{
+    color: #e0e0e0;
+    font-size: clamp(13px, 2vw, 16px);
+    line-height: 1.5;
+}
+.notice-text a{
+    color: #4da6ff;
+    text-decoration: none;
+    font-weight: 600;
+    word-break: break-all;
+}
+.notice-text a:hover{
+    text-decoration: underline;
+}
+@keyframes noticeLoad{
+    0%{
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+    100%{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 博客与footer的间距 */
+.blog-spacing{
+    height: 60px;
+    width: 100%;
+}
+
+.content{
+    padding-top: 30px;
+    padding-left: 5%;
+    padding-right: 5%;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(450px, 100%), 1fr));
+    gap: 30px;
+    justify-content: start;
+}
+
+.con{
+    display: flex;
+    width: 100%;
+    height: 200px;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(12px);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    margin-top: 0;
+}
+
+/* 绉婚櫎鍔ㄧ敾鐩稿叧鐨勭被 */
+.c1, .c2, .c3 {
+    animation: none;
+}
+
+.con:hover {
+    background: rgba(0, 0, 0, 0.8);
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.4);
+}
+
+.c1{
+    animation: c1load 0.5s linear;
+}
+.c2{
+    animation: c2load 1s linear;
+}
+.c3{
+    animation: c3load 1.5s linear;
+}
+
+.c1 .img{
+    background-image: url("../image/project1.jpg");
+}
+
+.c2 .img{
+    background-image: url("../image/project2.jpg");
+}
+
+.c3 .img{
+    background-image: url("../image/project3.jpg");
+}
+
+.imghid{
+    overflow: hidden;
+    width: clamp(150px, 30%, 250px);
+    flex-shrink: 0;
+}
+.con .img{
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position:center;
+    opacity: 0.8;
+    transition: all 0.5s ease 0s;
+}
+.con .img:hover{
+    transform: scale(1.1);
+    opacity: 1;
+}
+.con .txt{
+    flex: 1;
+    padding: 0 20px;
+    color: rgb(230, 230, 230);
+    font-family: "骞煎渾";
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    min-width: 0;
+}
+.con .txt h2{
+    color: rgb(255, 255, 255);
+    font-size: clamp(1.1em, 2.5vw, 1.5em);
+    margin-bottom: 10px;
+}
+.con .txt p{
+    font-size: clamp(12px, 1.8vw, 14px);
+    line-height: 1.5;
+}
+
+/* 鍙拡瀵瑰崥瀹㈠唴瀹瑰尯鍩熺殑閾炬帴鍘婚櫎涓嬪垝绾?*/
+.content a {
+    text-decoration: none;
+}
+
+.pri{
+    height: auto;
+    width: 280px;
+    max-width: 90%;
+    margin: 40px auto;
+    animation: priload 2s linear;
+}
+
+.pri .prihead{
+    height: 250px;
+    background-color: rgba(0, 0, 0, 0.7);
+    border-radius: 20px;
+    padding-top: 50px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+}
+.prihead a{
+    display: block;
+    overflow: hidden;
+    border-radius: 50%;
+    width: 90px;
+    margin: auto;
+    border: 3px groove rgba(255,255,255,0.3);
+}
+.pri .prihead .tx{
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background-image: url("../image/wsh.jpg");
+    background-size: cover;
+    transition: all 0.5s ease 0s;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+.prihead .tx:hover{
+    transform: scale(1.1);
+}
+
+.prihead h2{
+    color: rgb(255, 255, 255);
+    text-align: center;
+    margin-top: 20px;
+}
+.prihead p{
+    color: rgb(180, 180, 180);
+    text-align: center;
+    font-size: 14px;
+}
+
+.pri .tag{
+    height: auto;
+    background-color: rgba(0,0,0,0.7);
+    margin-top: 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.tag h2{
+    text-align: center;
+    padding-top: 0;
+    color: rgb(255, 255, 255);
+    font-weight: bolder;
+    margin-bottom: 15px;
+}
+
+.tag p{
+    word-wrap: break-word;
+    display: block;
+    width: 100%;
+    padding: 0;
+    color: rgb(180, 180, 180);
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+
+@keyframes c1load{
+    0%{
+        opacity: 0;
+    }
+    70%{
+        opacity: 0;
+        margin-top: 100px;
+    }
+    100%{
+        opacity: 1;
+        margin-top: 40px;
+    }
+}
+@keyframes c2load{
+    0%{
+        opacity: 0;
+    }
+    80%{
+        opacity: 0;
+        margin-top: 100px;
+    }
+    100%{
+        opacity: 1;
+    }
+}
+@keyframes c3load{
+    0%{
+        opacity: 0;
+    }
+    90%{
+        opacity: 0;
+        margin-top: 100px;
+    }
+    100%{
+        opacity: 1;
+    }
+}
+@keyframes priload{
+    0%{
+        opacity: 0;
+    }
+    80%{
+        opacity: 0;
+    }
+    100%{
+        opacity: 1;
+    }
+}
+
+/* 骞虫澘璁惧 */
+@media (max-width: 1024px) {
+    .content{
+        grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr));
+        padding-left: 4%;
+        padding-right: 4%;
+        gap: 20px;
+    }
+    .con{
+        height: 180px;
+    }
+    .pri{
+        width: 260px;
+    }
+}
+
+/* 鎵嬫満璁惧 */
+@media (max-width: 768px) {
+    .notice{
+        margin: 80px 15px 0 15px;
+        padding: 12px 18px;
+    }
+    .notice-icon{
+        font-size: 18px;
+    }
+    .notice-text{
+        font-size: 13px;
+    }
+    .blog-spacing{
+        height: 40px;
+    }
+    .content{
+        grid-template-columns: 1fr;
+        padding: 80px 15px 20px 15px;
+        gap: 15px;
+    }
+    .con{
+        height: auto;
+        min-height: 160px;
+        flex-direction: row;
+    }
+    .imghid{
+        width: 120px;
+    }
+    .con .txt{
+        padding: 0 12px;
+    }
+    .con .txt h2{
+        font-size: 1em;
+    }
+    .con .txt p{
+        font-size: 12px;
+    }
+    .pri{
+        width: 90%;
+        margin: 20px auto;
+    }
+    .pri .prihead{
+        height: 200px;
+        padding-top: 30px;
+    }
+}
+
+/* 瓒呭皬灞忓箷 */
+@media (max-width: 480px) {
+    .con{
+        min-height: 140px;
+    }
+    .imghid{
+        width: 100px;
+    }
+    .con .txt{
+        padding: 0 8px;
+    }
+    .con .txt h2{
+        font-size: 0.9em;
+    }
+    .con .txt p{
+        font-size: 11px;
+        line-height: 1.4;
+    }
+}

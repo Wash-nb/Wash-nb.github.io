@@ -1,0 +1,152 @@
+@charset "utf-8";
+body{
+    margin: 0;
+    padding: 0;
+}
+nav{
+    position: fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 70px;
+    top: 0px;
+    background-color: #00adb5;
+    overflow: hidden;
+    font-size: 20px;
+    color: #eeeeee;
+    opacity: 0.8;
+    z-index: 1000;
+    /* CSS变量：链接宽度，随屏幕尺寸自适应 */
+    --link-w: clamp(60px, 9vw, 120px);
+}
+.homenav{
+    animation: load2 1s linear;
+}
+
+nav:hover{
+    opacity: 0.95;
+}
+
+/* 标题绝对定位到左侧，不参与flex布局 */
+nav .navtitle{
+    position: absolute;
+    left: 30px;
+    padding-left: 0;
+    width: auto;
+    white-space: nowrap;
+}
+nav .navtitle strong{
+    font-size: clamp(28px, 4vw, 50px);
+    font-weight: bolder;
+}
+
+/* 导航链接 */
+nav a{
+   display: block;
+   justify-content: center;
+   text-decoration: none;
+   z-index: 1;
+   height: inherit;
+   line-height: 70px;
+   width: var(--link-w);
+   text-align: center;
+   font-weight: bolder;
+   font-size: clamp(14px, 1.8vw, 20px);
+   color: #393e46;
+   transition: 0.5s;
+}
+
+/* 滑块动画 - 使用 calc() 基于居中布局自动计算位置 */
+nav .navanim{
+    position: absolute;
+    height: inherit;
+    z-index: 0;
+    background: rgb(155, 200, 240);
+    border-radius: 5px;
+    left: 0px;
+    transition:  all .5s ease 0s;
+    width: var(--link-w);
+}
+
+/* 5个链接居中排列，滑块位置 = 50% - (n-2.5)*link-w */
+nav .home, a:nth-child(2):hover~.navanim{
+    left: calc(50% - 2.5 * var(--link-w));
+}
+
+nav .about, a:nth-child(3):hover~.navanim{
+    left: calc(50% - 1.5 * var(--link-w));
+}
+
+nav .blog, a:nth-child(4):hover~.navanim{
+    left: calc(50% - 0.5 * var(--link-w));
+}
+
+nav .album, a:nth-child(5):hover~.navanim{
+    left: calc(50% + 0.5 * var(--link-w));
+}
+
+nav .join, a:nth-child(6):hover~.navanim{
+    left: calc(50% + 1.5 * var(--link-w));
+}
+
+/* 隐藏占位符 */
+nav .none{
+    display: none;
+}
+
+/* 平板设备 */
+@media (max-width: 768px) {
+    nav{
+        --link-w: clamp(50px, 14vw, 80px);
+        height: 60px;
+        font-size: 16px;
+    }
+    nav a{
+        line-height: 60px;
+    }
+    nav .navanim{
+        height: 60px;
+    }
+    nav .navtitle{
+        left: 15px;
+    }
+    nav .navtitle strong{
+        font-size: 24px;
+    }
+}
+
+/* 手机设备 */
+@media (max-width: 480px) {
+    nav{
+        --link-w: clamp(45px, 16vw, 60px);
+        height: 50px;
+        font-size: 12px;
+    }
+    nav a{
+        line-height: 50px;
+        font-size: 12px;
+    }
+    nav .navanim{
+        height: 50px;
+    }
+    nav .navtitle{
+        left: 10px;
+    }
+    nav .navtitle strong{
+        font-size: 20px;
+    }
+    nav .navtitle{
+        font-size: 10px;
+    }
+}
+
+@keyframes load2{
+    0%{
+        top: -80px;
+        opacity: 0;
+    }100%{
+        top: 0px;
+        opacity: 0.8;
+    }
+}

@@ -1,0 +1,199 @@
+@charset "utf-8";
+.mid{
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 80px; /* 为导航栏留出空间 */
+    padding-bottom: 60px; /* 为页脚留出空间 */
+}
+
+.banner{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-gap: 25px;
+    max-width: 1400px;
+    padding: 20px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.banner li{
+    list-style: none;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+    opacity: 0;
+    transform: translateY(30px);
+    cursor: pointer;
+    aspect-ratio: 4/3; /* 保持统一的宽高比 */
+    background: #f8f9fa; /* 加载时的背景色 */
+}
+
+.banner li.show{
+    animation: imgload 0.6s ease-out forwards;
+}
+
+.banner img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+    border-radius: 12px;
+}
+
+.banner li:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+}
+
+.banner li:hover img{
+    transform: scale(1.08);
+}
+
+/* 高图区域样式 */
+.tall-banner {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-gap: 25px;
+    max-width: 1400px;
+    padding: 20px;
+    width: 100%;
+    margin: 40px auto 0 auto; /* 上方留出间距 */
+}
+
+.tall-banner li {
+    list-style: none;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+    opacity: 0;
+    transform: translateY(30px);
+    cursor: pointer;
+    background: #f8f9fa;
+    /* 高图使用自动高度，宽度固定 */
+    width: 100%;
+}
+
+.tall-banner li.show {
+    animation: imgload 0.6s ease-out forwards;
+}
+
+.tall-banner img {
+    width: 100%;
+    height: auto; /* 自动高度以保持原始比例 */
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+    border-radius: 12px;
+    max-height: 600px; /* 限制最大高度 */
+}
+
+.tall-banner li:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+}
+
+.tall-banner li:hover img {
+    transform: scale(1.03);
+}
+
+@keyframes imgload{
+    0%{
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    100%{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 平板设备 */
+@media (max-width: 1024px) {
+    .banner {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        grid-gap: 20px;
+        padding: 15px;
+    }
+    
+    .tall-banner {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        grid-gap: 20px;
+        padding: 15px;
+        margin-top: 30px;
+    }
+    
+    .mid {
+        padding-top: 70px;
+    }
+    
+    .banner li:hover,
+    .tall-banner li:hover {
+        transform: translateY(-5px);
+    }
+}
+
+/* 手机设备 */
+@media (max-width: 768px) {
+    .banner {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        grid-gap: 15px;
+        padding: 10px;
+    }
+    
+    .tall-banner {
+        grid-template-columns: 1fr; /* 高图在手机上单列显示 */
+        grid-gap: 15px;
+        padding: 10px;
+        margin-top: 25px;
+    }
+    
+    .mid {
+        padding-top: 60px;
+        padding-bottom: 50px;
+    }
+    
+    .banner li,
+    .tall-banner li {
+        border-radius: 10px;
+    }
+    
+    .banner li:hover,
+    .tall-banner li:hover {
+        transform: translateY(-5px);
+    }
+    
+    .banner li:hover img,
+    .tall-banner li:hover img {
+        transform: scale(1.05);
+    }
+}
+
+/* 超小屏幕 */
+@media (max-width: 480px) {
+    .banner {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        grid-gap: 12px;
+        padding: 8px;
+    }
+    
+    .tall-banner {
+        grid-gap: 12px;
+        padding: 8px;
+        margin-top: 20px;
+    }
+    
+    .mid {
+        padding-top: 55px;
+        padding-bottom: 45px;
+    }
+    
+    .banner {
+        grid-template-columns: 1fr 1fr;
+    }
+}

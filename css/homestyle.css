@@ -1,0 +1,253 @@
+@charset "utf-8";
+
+.titleimg{
+    height: 100vh;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    width: 100%;
+    transition: 0.5s ease 0s;
+    animation: load 0.5s;
+}
+
+.titleimg .title{
+    width: 100%;
+    padding: clamp(80px, 15vh, 200px) clamp(20px, 8vw, 200px);
+    padding-right: clamp(60px, 12vw, 250px);
+    font-size: clamp(2rem, 7vw, 100px);
+    font-weight: bolder;
+    color: #eeeeee;
+    box-sizing: border-box;
+    text-align: center;
+}
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+
+    /* 滚动吸附移到 body 上 */
+    scroll-snap-type: y mandatory;
+    overflow-x: hidden;
+    /* 注意：不要设固定 height，保持 min-height */
+}
+
+/* 2. 让 main 自动填满剩余空间，把 footer 推到底部 */
+main.main {
+    flex: 1;
+}
+/* .main{
+    scroll-snap-type: y mandatory;
+    overflow: scroll;
+    overflow-x: hidden;
+    height: 100vh;
+} */
+
+.sec{
+    height: 100vh;
+    width: 100%;
+    scroll-snap-align: start;
+}
+.foot {
+    scroll-snap-align: end;  /* 可选：让 footer 也参与吸附 */
+    flex-shrink: 0;          /* 防止被压缩 */
+}
+.homenav {
+    scroll-snap-align: none; /* 不参与滚动吸附 */
+    flex-shrink: 0;          /* 防止被 flex 压缩 */
+    z-index: 10;             /* 确保导航始终在视频和内容之上 */
+}
+
+.sec:nth-child(2) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(15px, 3vw, 40px);
+    padding: clamp(20px, 4vh, 80px) clamp(10px, 5vw, 30px);
+    box-sizing: border-box;
+
+    /* 关键修改 */
+    height: auto;            /* 允许内容撑开 */
+    min-height: 100vh;       /* 至少占满一屏，保持吸附效果 */
+    scroll-snap-align: start;
+}
+/* 卡片区使用flex布局替代float
+.sec:nth-child(2){
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(15px, 3vw, 40px);
+    padding: clamp(20px, 4vh, 80px) clamp(10px, 5vw, 30px);
+    box-sizing: border-box;
+} */
+/* 去除卡片链接的下划线 */
+.sec a{
+    text-decoration: none;
+}
+
+.pt{
+    display: flex;
+    flex-direction: column;
+    height: 500px;
+    width: 250px;
+    margin: 0;
+    background:#393e46;
+    box-shadow: 0 0 15px rgb(59, 73, 95);
+    border-radius: 15px;
+    overflow: hidden;
+    scroll-snap-align: start;
+    transition: all 0.5s ease 0s;
+}
+.pt:hover{
+    cursor: pointer;
+    transform: scale(1.05);
+}
+
+.imghid{
+    overflow: hidden;
+}
+.part1 .img{
+    background-image: url("../image/homepic1.jpg");
+}
+.part2 .img{
+    background-image: url("../image/homepic2.jpg");
+}
+.part3 .img{
+    background-image: url("../image/homepic3.jpg");
+}
+.part4 .img{
+    background-image: url("../image/homepic4.jpg");
+}
+
+.pt .img{
+    height: 190px;
+    width: 100%;
+    background-size: cover;
+    background-position: 0px -30px;
+    transition: all 0.5s ease 0s;
+    opacity: 0.8;
+}
+
+.pt .img:hover{
+    transform: scale(1.1);
+}
+
+.pt .txt{
+    height: 310px;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 25px 20px;
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(3px);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    box-sizing: border-box;
+}
+
+.pt .txt h1{
+    text-align: center;
+    font-size: 2.2em;
+    color: #ffffff;
+    margin: 0 0 25px 0;
+    line-height: 1.2;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+    font-weight: 600;
+}
+
+.pt .txt p{
+    margin: 12px 0;
+    word-wrap: break-word;
+    color: #f0f0f0;
+    font-size: 14px;
+    line-height: 1.6;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+/* 第一个段落使用更亮的颜色 */
+.pt .txt p:first-of-type {
+    color: #ffffff;
+    font-weight: 500;
+}
+
+/* 添加悬停效果 */
+.pt:hover .txt {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.pt:hover .txt h1 {
+    color: #4da6ff;
+    transition: color 0.3s ease;
+}
+@keyframes load{
+    0%{
+        background-position-y: 50px;
+        opacity: 0;
+    }
+    100%{
+        background-position-y: 0px;
+        opacity: 1;
+    }
+}
+
+/* 平板设备 */
+@media (max-width: 1024px) {
+    .pt{
+        height: 450px;
+        width: 220px;
+    }
+    .pt .img{
+        height: 170px;
+    }
+    .pt .txt{
+        height: 280px;
+    }
+}
+
+/* 手机设备 */
+@media (max-width: 768px) {
+    .pt{
+        height: 420px;
+        width: 200px;
+    }
+    .pt .img{
+        height: 150px;
+    }
+    .pt .txt{
+        height: 270px;
+        padding: 15px;
+    }
+    .pt .txt h1{
+        font-size: 1.8em;
+        margin-bottom: 15px;
+    }
+    .pt .txt p{
+        font-size: 12px;
+        margin: 8px 0;
+    }
+}
+
+/* 超小屏幕 */
+@media (max-width: 480px) {
+    .pt{
+        height: 400px;
+        width: 160px;
+    }
+    .pt .img{
+        height: 130px;
+    }
+    .pt .txt{
+        height: 270px;
+        padding: 10px;
+    }
+    .pt .txt h1{
+        font-size: 1.5em;
+        margin-bottom: 10px;
+    }
+    .pt .txt p{
+        font-size: 11px;
+        margin: 6px 0;
+        line-height: 1.4;
+    }
+}
