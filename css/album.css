@@ -77,8 +77,9 @@
     transform: translateY(30px);
     cursor: pointer;
     background: #f8f9fa;
-    /* 高图使用自动高度，宽度固定 */
     width: 100%;
+    /* 统一竖版比例：同一行卡片等高，避免照片原始比例不同导致底部留白 */
+    aspect-ratio: 5 / 7;
 }
 
 .tall-banner li.show {
@@ -87,12 +88,11 @@
 
 .tall-banner img {
     width: 100%;
-    height: auto; /* 自动高度以保持原始比例 */
+    height: 100%; /* 填满卡片，底部不留白 */
     object-fit: cover;
     display: block;
     transition: transform 0.3s ease;
     border-radius: 12px;
-    max-height: 600px; /* 限制最大高度 */
 }
 
 .tall-banner li:hover {
@@ -149,7 +149,8 @@
     }
     
     .tall-banner {
-        grid-template-columns: 1fr; /* 高图在手机上单列显示 */
+        /* 窄屏自适应列数：手机单列，平板/横屏自动两列，避免竖图被拉得过大 */
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
         grid-gap: 15px;
         padding: 10px;
         margin-top: 25px;
@@ -185,6 +186,7 @@
     }
     
     .tall-banner {
+        grid-template-columns: 1fr; /* 手机保持单列 */
         grid-gap: 12px;
         padding: 8px;
         margin-top: 20px;

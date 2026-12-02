@@ -4,14 +4,14 @@ window.onload=function(){
     var normalItems = [];
     var tallItems = [];
     
-    // 加载前5张正常图片到banner区域
-    for(var i=1;i<=7;i++){
+    // 加载横向图片到banner区域
+    for(var i=1;i<=8;i++){
         var lbli=document.createElement('li');
         var lbimg=document.createElement('img');
         
         if(i==1){
             lbimg.src="../image/pics01.jpeg";
-        }else if(i==3||i==5){
+        }else if(i==3||i==5 ||i==8){
             lbimg.src="../image/pics0"+i+".png";
         }else{
             lbimg.src="../image/pics0"+i+".jpg";
@@ -32,7 +32,7 @@ window.onload=function(){
     }
 
     // 加载高图到tall-banner区域
-    for(var i=6;i<=12;i++){
+    for(var i=6;i<=13;i++){
         var lbli=document.createElement('li');
         var lbimg=document.createElement('img');
         
